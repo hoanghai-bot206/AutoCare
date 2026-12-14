@@ -1,71 +1,36 @@
 
-import { io } from "socket.io-client";
+import axios from "axios";
 
-// Địa chỉ Backend dùng chung với API
-const SOCKET_URL = (
+// Địa chỉ Backend
+const API_ORIGIN = (
     import.meta.env.VITE_API_URL ||
     (import.meta.env.DEV
         ? "http://localhost:5000"
         : "https://autocare-backend-08ds.onrender.com")
 ).replace(/\/+$/, "");
 
-let socket = null;
-let currentToken = null;
+// Tạo Axios instance
+const api = axios.create({
+    baseURL: `${API_ORIGIN}/api`,
+    headers: {
+        "Content-Type": "application/json",
+    },
+});
 
-export const connectNotificationSocket = () => {
-    const token = localStorage.getItem("token");
+// Tự động lấy Token của người dùng đang đăng nhập
+api.interceptors.request.use(
+    (config) => {
+        const token = localStorage.getItem("token");
 
-    if (!token) {
-        disconnectNotificationSocket();
-        return null;
-    }
-
-    // Nếu socket đã kết nối bằng token hiện tại thì dùng lại
-    if (socket && currentToken === token) {
-        if (!socket.connected) {
-            socket.connect();
+        if (token) {
+            config.headers.Authorization = `Bearer ${token}`;
         }
 
-        return socket;
-    }
+        return config;
+    },
+    (error) => Promise.reject(error)
+);
 
-    // Nếu token thay đổi thì ngắt kết nối cũ
-    if (socket) {
-        socket.disconnect();
-        socket = null;
-    }
+export { API_ORIGIN };
 
-    currentToken = token;
-
-    socket = io(SOCKET_URL, {
-        auth: {
-            token
-        },
-        transports: ["websocket", "polling"]
-    });
-
-    socket.on("connect", () => {
-        console.log("Đã kết nối Notification Socket:", socket.id);
-    });
-
-    socket.on("connect_error", (error) => {
-        console.error("Lỗi Notification Socket:", error.message);
-    });
-
-    socket.on("disconnect", (reason) => {
-        console.log("Notification Socket đã ngắt:", reason);
-    });
-
-    return socket;
-};
-
-export const getNotificationSocket = () => socket;
-
-export const disconnectNotificationSocket = () => {
-    if (socket) {
-        socket.disconnect();
-        socket = null;
-    }
-
-    currentToken = null;
-};
+export default api;
