@@ -1,7 +1,7 @@
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
+import api from "../services/api";
 import {
     FaUser,
     FaEnvelope,
@@ -78,15 +78,15 @@ function Register() {
         try {
             setLoading(true);
 
-            const response = await axios.post(
-                "http://localhost:5000/api/auth/register",
-                {
-                    name,
-                    email,
-                    phone,
-                    password: formData.password
-                }
-            );
+            const response = await api.post(
+    "/auth/register",
+    {
+        name,
+        email,
+        phone,
+        password: formData.password
+    }
+);
 
             setSuccess(
                 response.data.message || "Đăng ký tài khoản thành công!"
