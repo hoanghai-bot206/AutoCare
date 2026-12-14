@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { getServices } from "../services/serviceService";
+import { API_ORIGIN } from "../services/api";
 import "./Services.css";
 
 const categories = [
@@ -171,9 +172,9 @@ function Services() {
                                         <img
                                             src={
                                                 service.image.startsWith("http")
-                                                    ? service.image
-                                                    : `http://localhost:5000${service.image}`
-                                            }
+                                                     ? service.image
+                                                    : `${API_ORIGIN}${service.image.startsWith("/") ? "" : "/"}${service.image}`
+                                                }
                                             alt={service.name}
                                             onError={(e) => {
                                                 e.currentTarget.style.display = "none";
