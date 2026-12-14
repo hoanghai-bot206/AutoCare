@@ -1,0 +1,278 @@
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  width: 100%;
+  background: #14243a;
+  position: relative;
+  z-index: 100;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-container {
+  width: 90%;
+  max-width: 1300px;
+  min-height: 60px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+/* =========================
+   MENU
+========================= */
+
+.navbar-menu {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar-menu li a {
+  height: 60px;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.navbar-menu li a:hover,
+.navbar-menu li a.active {
+  background: #f58220;
+  color: #ffffff;
+}
+
+/* =========================
+   RIGHT SIDE
+========================= */
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+  flex-shrink: 0;
+}
+
+/* =========================
+   ACCOUNT
+========================= */
+
+.navbar-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  max-width: 260px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.navbar-account:hover {
+  background: #203c5c;
+  border-color: #f58220;
+  transform: translateY(-1px);
+}
+
+/* AVATAR */
+
+.navbar-avatar {
+  flex-shrink: 0;
+  color: #f58220;
+  font-size: 34px;
+}
+
+/* ACCOUNT INFORMATION */
+
+.navbar-account-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navbar-account-name {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navbar-account-email {
+  color: #cbd5e1;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================
+   HOTLINE
+========================= */
+
+.navbar-hotline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.navbar-hotline svg {
+  color: #f58220;
+  font-size: 18px;
+}
+
+/* =========================
+   RESPONSIVE - TABLET
+========================= */
+
+@media (max-width: 1100px) {
+  .navbar-container {
+    width: 95%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-bottom: 10px;
+  }
+
+  .navbar-menu {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .navbar-menu li a {
+    height: 48px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .navbar-right {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+}
+
+/* =========================
+   RESPONSIVE - MOBILE
+========================= */
+
+@media (max-width: 550px) {
+  .navbar-container {
+    width: 100%;
+    padding: 0 10px 12px;
+  }
+
+  .navbar-menu {
+    justify-content: flex-start;
+    gap: 3px;
+  }
+
+  .navbar-menu li a {
+    height: 42px;
+    padding: 0 10px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .navbar-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .navbar-account {
+    max-width: 65%;
+    padding: 7px 9px;
+  }
+
+  .navbar-avatar {
+    font-size: 30px;
+  }
+
+  .navbar-account-name {
+    font-size: 12px;
+  }
+
+  .navbar-account-email {
+    font-size: 10px;
+  }
+
+  .navbar-hotline {
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .navbar-hotline svg {
+    font-size: 16px;
+  }
+}
+
+/* ICON THÔNG BÁO */
+.navbar-notification {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    color: #2563eb;
+    background: #eaf2ff;
+
+    font-size: 21px;
+
+    border: 1px solid #bfdbfe;
+    border-radius: 50%;
+    text-decoration: none;
+
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.15);
+
+    transition: all 0.3s ease;
+}
+
+/* DI CHUỘT */
+.navbar-notification:hover {
+    color: #ffffff;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.35);
+}
+
+/* ĐANG Ở TRANG THÔNG BÁO */
+.navbar-notification.active {
+    color: #ffffff;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    border-color: #2563eb;
+}
+
+/* HIỆU ỨNG KHI NHẤN */
+.navbar-notification:active {
+    transform: scale(0.92);
+}

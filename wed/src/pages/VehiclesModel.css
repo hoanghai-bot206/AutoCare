@@ -1,0 +1,272 @@
+
+.vehicles-model-page {
+    color: #263548;
+    background: #fff;
+}
+
+.vehicles-model-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* HERO */
+.vehicles-model-hero {
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(15, 32, 52, .95), rgba(15, 32, 52, .4)),
+        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+}
+
+.vehicles-model-hero span {
+    color: #f58220;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.vehicles-model-hero h1 {
+    color: #fff;
+    font-size: 45px;
+    line-height: 1.3;
+    margin: 20px 0;
+}
+
+.vehicles-model-hero h1 strong {
+    color: #f58220;
+}
+
+.vehicles-model-hero p {
+    max-width: 580px;
+    color: #e2e8f0;
+    line-height: 1.8;
+}
+
+.vehicles-model-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: #f58220;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+/* INTRO */
+.vehicles-model-intro {
+    padding: 65px 0;
+    text-align: center;
+}
+
+.vehicles-model-subtitle {
+    color: #f58220;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.vehicles-model-intro h2,
+.vehicles-model-heading h2 {
+    color: #14243a;
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.vehicles-model-intro p,
+.vehicles-model-heading p {
+    max-width: 700px;
+    margin: auto;
+    color: #64748b;
+    line-height: 1.8;
+}
+
+/* VEHICLE CARDS */
+.vehicles-model-list {
+    padding: 65px 0;
+    background: #f5f7fa;
+}
+
+.vehicles-model-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.vehicles-model-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.vehicles-model-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(20, 36, 58, .07);
+    transition: .3s;
+}
+
+.vehicles-model-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(20, 36, 58, .12);
+}
+
+.vehicles-model-image {
+    height: 190px;
+    overflow: hidden;
+}
+
+.vehicles-model-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.vehicles-model-card:hover img {
+    transform: scale(1.07);
+}
+
+.vehicles-model-content {
+    padding: 22px;
+}
+
+.vehicles-model-content h3 {
+    color: #14243a;
+    margin-bottom: 12px;
+}
+
+.vehicles-model-content p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 70px;
+}
+
+.vehicles-model-brands {
+    color: #f58220;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 15px 0;
+}
+
+.vehicles-model-content a {
+    color: #14243a;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* BRAND */
+.vehicles-model-brands-section {
+    padding: 70px 0;
+}
+
+.vehicles-model-brand-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.vehicles-model-brand {
+    padding: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background: #f5f7fa;
+    border-radius: 8px;
+    color: #14243a;
+    font-weight: 700;
+}
+
+.vehicles-model-brand svg {
+    color: #f58220;
+    font-size: 22px;
+}
+
+/* SERVICES */
+.vehicles-model-services {
+    padding: 70px 0;
+    background: #f5f7fa;
+}
+
+.vehicles-model-service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.vehicles-model-service-grid > div {
+    padding: 28px 20px;
+    background: #fff;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.vehicles-model-service-grid svg {
+    color: #f58220;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.vehicles-model-service-grid h3 {
+    color: #14243a;
+    margin-bottom: 12px;
+}
+
+.vehicles-model-service-grid p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* CTA */
+.vehicles-model-cta {
+    padding: 65px 0;
+    text-align: center;
+    background: #14243a;
+}
+
+.vehicles-model-cta h2 {
+    color: #fff;
+    font-size: 30px;
+}
+
+.vehicles-model-cta p {
+    color: #cbd5e1;
+    margin: 18px 0 25px;
+}
+
+.vehicles-model-cta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 25px;
+    color: #fff;
+    background: #f58220;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .vehicles-model-grid,
+    .vehicles-model-service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .vehicles-model-hero h1 {
+        font-size: 30px;
+    }
+
+    .vehicles-model-grid,
+    .vehicles-model-service-grid,
+    .vehicles-model-brand-grid {
+        grid-template-columns: 1fr;
+    }
+}

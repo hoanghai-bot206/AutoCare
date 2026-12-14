@@ -1,0 +1,339 @@
+
+.about-page {
+    color: #263548;
+    background: #fff;
+}
+
+.about-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* HERO */
+.about-hero {
+    min-height: 480px;
+    background:
+        linear-gradient(90deg, rgba(12, 29, 49, 0.95), rgba(12, 29, 49, 0.45)),
+        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85")
+        center/cover no-repeat;
+}
+
+.about-hero-overlay {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+}
+
+.about-label,
+.about-subtitle {
+    color: #f58220;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.about-hero h1 {
+    margin: 20px 0;
+    color: #fff;
+    font-size: 48px;
+    line-height: 1.25;
+}
+
+.about-hero h1 span {
+    color: #f58220;
+}
+
+.about-hero p {
+    max-width: 600px;
+    color: #e2e8f0;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.about-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 25px;
+    background: #f58220;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.about-button:hover {
+    background: #db6d13;
+    transform: translateY(-3px);
+}
+
+/* INTRODUCTION */
+.about-introduction {
+    padding: 85px 0;
+}
+
+.about-intro-grid,
+.about-mission-grid,
+.about-reasons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-intro-image {
+    position: relative;
+}
+
+.about-intro-image img,
+.about-mission-image img,
+.about-reasons-image img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.about-experience {
+    position: absolute;
+    bottom: 20px;
+    right: -15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    background: #f58220;
+    color: #fff;
+    border-radius: 8px;
+}
+
+.about-experience svg {
+    font-size: 30px;
+}
+
+.about-experience strong,
+.about-experience span {
+    display: block;
+}
+
+.about-experience span {
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.about-intro-content h2,
+.about-mission h2,
+.about-reasons-content h2 {
+    margin: 15px 0;
+    color: #14243a;
+    font-size: 34px;
+    line-height: 1.35;
+}
+
+.about-intro-content p,
+.about-mission p,
+.about-reasons-content p {
+    color: #64748b;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.about-check-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.about-check-list div,
+.about-reasons-list div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #263548;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.about-check-list svg,
+.about-reasons-list svg {
+    color: #f58220;
+    flex-shrink: 0;
+}
+
+/* MISSION */
+.about-mission {
+    padding: 80px 0;
+    background: #f5f7fa;
+}
+
+.about-mission-image img {
+    height: 340px;
+}
+
+/* SERVICES */
+.about-services {
+    padding: 85px 0;
+}
+
+.about-section-heading {
+    max-width: 650px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.about-section-heading h2 {
+    margin: 15px 0;
+    color: #14243a;
+    font-size: 34px;
+}
+
+.about-section-heading p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.about-service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.about-service-card {
+    padding: 30px 22px;
+    background: #fff;
+    border: 1px solid #e5eaf0;
+    border-radius: 9px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.about-service-card:hover {
+    transform: translateY(-7px);
+    border-color: #f58220;
+    box-shadow: 0 10px 30px rgba(20, 36, 58, 0.1);
+}
+
+.about-service-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    background: #fff1e5;
+    color: #f58220;
+    border-radius: 50%;
+    font-size: 27px;
+}
+
+.about-service-card h3 {
+    color: #14243a;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.about-service-card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* REASONS */
+.about-reasons {
+    padding: 80px 0;
+    background: #f5f7fa;
+}
+
+.about-reasons-list {
+    display: grid;
+    gap: 17px;
+    margin-top: 25px;
+}
+
+.about-reasons-image img {
+    height: 390px;
+}
+
+/* CTA */
+.about-cta {
+    padding: 65px 0;
+    background: #14243a;
+    text-align: center;
+}
+
+.about-cta-icon {
+    color: #f58220;
+    font-size: 35px;
+}
+
+.about-cta h2 {
+    color: #fff;
+    font-size: 30px;
+    margin: 18px 0 12px;
+}
+
+.about-cta p {
+    color: #cbd5e1;
+    margin-bottom: 25px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .about-service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-intro-grid,
+    .about-mission-grid,
+    .about-reasons-grid {
+        gap: 35px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-hero h1 {
+        font-size: 34px;
+    }
+
+    .about-intro-grid,
+    .about-mission-grid,
+    .about-reasons-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-intro-content h2,
+    .about-mission h2,
+    .about-reasons-content h2,
+    .about-section-heading h2 {
+        font-size: 27px;
+    }
+
+    .about-experience {
+        right: 0;
+    }
+
+    .about-check-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-hero h1 {
+        font-size: 29px;
+    }
+
+    .about-intro-image img,
+    .about-mission-image img,
+    .about-reasons-image img {
+        height: 260px;
+    }
+}

@@ -1,0 +1,383 @@
+
+.profile-page {
+    width: 100%;
+    padding: 25px;
+    color: #263445;
+    background: #f5f7fa;
+    min-height: 100%;
+}
+
+.profile-page-header {
+    margin-bottom: 25px;
+}
+
+.profile-page-header h2 {
+    margin: 0 0 8px;
+    color: #14243a;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.profile-page-header p {
+    margin: 0;
+    color: #7b8794;
+    font-size: 14px;
+}
+
+/* THẺ TÀI KHOẢN */
+
+.profile-user-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e8edf2;
+    box-shadow: 0 3px 12px rgba(20, 36, 58, 0.04);
+}
+
+.profile-avatar {
+    width: 85px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #f58220;
+    font-size: 75px;
+}
+
+.profile-user-info h3 {
+    margin: 0 0 7px;
+    color: #14243a;
+    font-size: 21px;
+}
+
+.profile-user-info p {
+    margin: 0 0 12px;
+    color: #7b8794;
+    font-size: 14px;
+}
+
+.profile-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-role.customer {
+    color: #176b46;
+    background: #e6f6ed;
+}
+
+.profile-role.admin {
+    color: #174b83;
+    background: #e7f1ff;
+}
+
+/* KHUNG THÔNG TIN */
+
+.profile-section {
+    padding: 25px;
+    margin-bottom: 25px;
+    background: #fff;
+    border: 1px solid #e8edf2;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(20, 36, 58, 0.04);
+}
+
+.profile-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.profile-section-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 7px;
+    color: #14243a;
+    font-size: 19px;
+}
+
+.profile-section-header p {
+    margin: 0;
+    color: #84909d;
+    font-size: 13px;
+}
+
+/* FORM */
+
+.profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.profile-field label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #344256;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-field input {
+    width: 100%;
+    height: 45px;
+    padding: 0 13px;
+    border: 1px solid #dce2e9;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #263445;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.profile-field input:focus {
+    border-color: #f58220;
+    box-shadow: 0 0 0 3px rgba(245, 130, 32, 0.1);
+}
+
+.profile-field input:disabled {
+    color: #657181;
+    background: #f4f6f8;
+    cursor: not-allowed;
+}
+
+.profile-field small {
+    color: #8994a1;
+    font-size: 12px;
+}
+
+/* BUTTON */
+
+.profile-edit-btn,
+.profile-save-btn,
+.profile-cancel-btn,
+.profile-change-password-btn,
+.profile-retry-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.profile-edit-btn {
+    color: #fff;
+    background: #14243a;
+}
+
+.profile-edit-btn:hover {
+    background: #243e5e;
+}
+
+.profile-save-btn,
+.profile-change-password-btn {
+    color: #fff;
+    background: #f58220;
+}
+
+.profile-save-btn:hover,
+.profile-change-password-btn:hover {
+    background: #df6e12;
+}
+
+.profile-cancel-btn {
+    color: #596575;
+    background: #edf0f3;
+}
+
+.profile-cancel-btn:hover {
+    background: #dfe4e9;
+}
+
+.profile-action-group {
+    display: flex;
+    gap: 9px;
+}
+
+.profile-edit-btn:disabled,
+.profile-save-btn:disabled,
+.profile-cancel-btn:disabled,
+.profile-change-password-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ĐỔI MẬT KHẨU */
+
+.profile-password-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 600px;
+}
+
+.profile-password-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.profile-password-input input {
+    padding-right: 45px;
+}
+
+.profile-password-input button {
+    position: absolute;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: #7d8996;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.profile-password-input button:hover {
+    color: #f58220;
+}
+
+.profile-change-password-btn {
+    align-self: flex-start;
+    min-height: 43px;
+    margin-top: 5px;
+    padding: 0 20px;
+}
+
+/* THÔNG BÁO */
+
+.profile-alert {
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.profile-alert.success {
+    color: #187044;
+    background: #e7f7ed;
+    border: 1px solid #b9e7ca;
+}
+
+.profile-alert.error {
+    color: #b42318;
+    background: #fff0ef;
+    border: 1px solid #ffd0cc;
+}
+
+/* LOADING */
+
+.profile-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    color: #758293;
+    gap: 12px;
+}
+
+.profile-spinner {
+    animation: profile-spin 1s linear infinite;
+}
+
+.profile-loading .profile-spinner {
+    color: #f58220;
+    font-size: 27px;
+}
+
+.profile-retry-btn {
+    color: #fff;
+    background: #14243a;
+}
+
+@keyframes profile-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .profile-page {
+        padding: 15px;
+    }
+
+    .profile-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-section {
+        padding: 18px;
+    }
+
+    .profile-section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profile-action-group {
+        width: 100%;
+    }
+
+    .profile-action-group button {
+        flex: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-user-card {
+        padding: 17px;
+        gap: 12px;
+    }
+
+    .profile-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 55px;
+    }
+
+    .profile-user-info h3 {
+        font-size: 17px;
+    }
+
+    .profile-page-header h2 {
+        font-size: 21px;
+    }
+
+    .profile-change-password-btn {
+        width: 100%;
+    }
+}

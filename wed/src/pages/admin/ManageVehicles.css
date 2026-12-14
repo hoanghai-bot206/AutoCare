@@ -1,0 +1,508 @@
+
+.manage-vehicles {
+    padding: 25px;
+    min-height: 100vh;
+    background: #f5f7fb;
+    color: #263244;
+}
+
+.vehicles-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.vehicles-heading h1 {
+    margin: 0 0 8px;
+    font-size: 27px;
+}
+
+.vehicles-heading p {
+    margin: 0;
+    color: #7b8798;
+    font-size: 14px;
+}
+
+.vehicle-refresh-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+.vehicle-refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.vehicle-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.vehicle-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #e9edf3;
+    border-radius: 12px;
+}
+
+.vehicle-stat-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.vehicle-stat-icon.blue {
+    background: #eaf1ff;
+    color: #2563eb;
+}
+
+.vehicle-stat-icon.green {
+    background: #e8f8ee;
+    color: #16a34a;
+}
+
+.vehicle-stat-icon.orange {
+    background: #fff4e5;
+    color: #e58a20;
+}
+
+.vehicle-stat-card span {
+    color: #7b8798;
+    font-size: 13px;
+}
+
+.vehicle-stat-card h2 {
+    margin: 5px 0 0;
+    font-size: 25px;
+}
+
+.vehicle-filter {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.vehicle-search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    border: 1px solid #e1e6ee;
+    border-radius: 8px;
+    background: white;
+    color: #8b95a5;
+}
+
+.vehicle-search input {
+    width: 100%;
+    height: 44px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+}
+
+.vehicle-filter select {
+    min-width: 180px;
+    padding: 0 12px;
+    border: 1px solid #e1e6ee;
+    border-radius: 8px;
+    background: white;
+    outline: none;
+}
+
+.vehicle-table-container {
+    overflow: hidden;
+    background: white;
+    border: 1px solid #e9edf3;
+    border-radius: 12px;
+}
+
+.vehicle-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.vehicle-table-heading h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.vehicle-table-heading span {
+    color: #7b8798;
+    font-size: 13px;
+}
+
+.vehicle-table-scroll {
+    overflow-x: auto;
+}
+
+.vehicle-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+.vehicle-table th {
+    padding: 14px;
+    background: #f8fafc;
+    color: #667085;
+    text-align: left;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.vehicle-table td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #edf0f4;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.vehicle-table tbody tr:hover {
+    background: #fafcff;
+}
+
+.vehicle-plate {
+    display: inline-block;
+    padding: 7px 11px;
+    border: 1px solid #d5dce5;
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #263244;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.vehicle-owner {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 150px;
+}
+
+.vehicle-owner strong {
+    color: #344054;
+}
+
+.vehicle-owner span {
+    color: #8b95a5;
+    font-size: 11px;
+}
+
+.vehicle-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.vehicle-actions button {
+    width: 33px;
+    height: 33px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.vehicle-view-btn {
+    color: #2563eb;
+    background: #eaf1ff;
+}
+
+.vehicle-edit-btn {
+    color: #d97706;
+    background: #fff4e5;
+}
+
+.vehicle-delete-btn {
+    color: #dc2626;
+    background: #fff0f0;
+}
+
+.vehicle-actions button:hover {
+    filter: brightness(0.96);
+}
+
+.vehicle-empty {
+    padding: 55px 20px;
+    text-align: center;
+    color: #8490a1;
+}
+
+.vehicle-empty svg {
+    margin-bottom: 10px;
+    font-size: 35px;
+}
+
+.vehicle-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.vehicle-alert.success {
+    background: #e9f8ee;
+    color: #16703b;
+}
+
+.vehicle-alert.error {
+    background: #fff0ee;
+    color: #b42318;
+}
+
+.vehicle-alert button {
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+/* Modal */
+
+.vehicle-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.vehicle-modal {
+    width: 100%;
+    max-width: 550px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.vehicle-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.vehicle-modal-header h2 {
+    margin: 0 0 6px;
+    font-size: 21px;
+}
+
+.vehicle-modal-header p {
+    margin: 0;
+    color: #8490a1;
+    font-size: 13px;
+}
+
+.vehicle-modal-header button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 7px;
+    background: #f1f3f6;
+    cursor: pointer;
+}
+
+.vehicle-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.vehicle-form-group label {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.vehicle-form-group input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #dce2ea;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+}
+
+.vehicle-form-group input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.vehicle-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.vehicle-detail-plate {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #2563eb;
+}
+
+.vehicle-detail-plate svg {
+    font-size: 30px;
+}
+
+.vehicle-detail-plate h2 {
+    margin: 0;
+    color: #263244;
+}
+
+.vehicle-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.vehicle-detail-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 15px;
+    border: 1px solid #edf0f4;
+    border-radius: 9px;
+}
+
+.vehicle-detail-grid svg {
+    color: #2563eb;
+}
+
+.vehicle-detail-grid span {
+    color: #8490a1;
+    font-size: 12px;
+}
+
+.vehicle-detail-grid strong {
+    font-size: 14px;
+}
+
+.vehicle-customer-info {
+    padding: 16px;
+    margin-top: 18px;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.vehicle-customer-info h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+}
+
+.vehicle-customer-info p {
+    margin: 8px 0;
+    color: #667085;
+    font-size: 13px;
+    word-break: break-word;
+}
+
+.vehicle-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.vehicle-cancel-btn,
+.vehicle-save-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.vehicle-cancel-btn {
+    border: 1px solid #dce2ea;
+    background: white;
+    color: #475467;
+}
+
+.vehicle-save-btn {
+    border: none;
+    background: #2563eb;
+    color: white;
+}
+
+.vehicle-save-btn:hover {
+    background: #1d4ed8;
+}
+
+.vehicle-modal-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .manage-vehicles {
+        padding: 15px;
+    }
+
+    .vehicles-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vehicle-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .vehicle-filter {
+        flex-direction: column;
+    }
+
+    .vehicle-filter select {
+        min-height: 44px;
+    }
+
+    .vehicle-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .vehicle-modal {
+        padding: 18px;
+    }
+}

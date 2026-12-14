@@ -1,0 +1,442 @@
+
+/* =========================
+   HOME - GENERAL
+========================= */
+
+.home {
+  width: 100%;
+  background: #f5f7fa;
+  color: #14243a;
+}
+
+.home a {
+  text-decoration: none;
+}
+
+/* =========================
+   HERO BANNER
+========================= */
+
+.hero {
+  width: 100%;
+  padding: 65px 0;
+  background: linear-gradient(120deg, #14243a, #203c5c);
+  overflow: hidden;
+}
+
+.hero-container {
+  width: 90%;
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.hero-label {
+  color: #ff9b42;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.hero-content h1 {
+  margin: 22px 0;
+  color: white;
+  font-size: 46px;
+  line-height: 1.3;
+}
+
+.hero-content h1 span {
+  display: block;
+  color: #ff922e;
+}
+
+.hero-content > p {
+  max-width: 520px;
+  color: #d5dfeb;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* HERO BUTTONS */
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.hero-btn-primary,
+.hero-btn-secondary {
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.hero-btn-primary {
+  background: #f58220;
+  color: white;
+}
+
+.hero-btn-primary:hover {
+  background: #e46e0d;
+  transform: translateY(-2px);
+}
+
+.hero-btn-secondary {
+  border: 1px solid white;
+  color: white;
+}
+
+.hero-btn-secondary:hover {
+  background: white;
+  color: #14243a;
+}
+
+/* =========================
+   LOGIN AND REGISTER
+========================= */
+
+.home-auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.home-login-btn,
+.home-register-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Login / Account */
+
+.home-login-btn {
+  background: #f58220;
+  color: #ffffff;
+  border: 1px solid #f58220;
+}
+
+.home-login-btn:hover {
+  background: #df6d10;
+  border-color: #df6d10;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(245, 130, 32, 0.25);
+}
+
+/* Register */
+
+.home-register-btn {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+}
+
+.home-register-btn:hover {
+  background: #ffffff;
+  color: #14243a;
+  transform: translateY(-2px);
+}
+
+/* Auth icons */
+
+.home-auth-buttons svg {
+  font-size: 15px;
+}
+
+/* =========================
+   HERO FEATURES
+========================= */
+
+.hero-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 30px;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.hero-features span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-features svg {
+  color: #ff922e;
+}
+
+/* =========================
+   HERO IMAGE
+========================= */
+
+.hero-image {
+  width: 100%;
+  height: 390px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.hero-image:hover img {
+  transform: scale(1.04);
+}
+
+/* =========================
+   INTRODUCTION
+========================= */
+
+.home-intro {
+  width: 90%;
+  max-width: 1300px;
+  margin: auto;
+  padding: 75px 0;
+}
+
+.home-section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.home-section-heading span {
+  color: #f58220;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.home-section-heading h2 {
+  margin: 12px 0;
+  color: #14243a;
+  font-size: 32px;
+}
+
+.home-section-heading p {
+  color: #718096;
+  font-size: 15px;
+}
+
+/* =========================
+   SERVICE CARDS
+========================= */
+
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.service-card {
+  padding: 30px 25px;
+  background: white;
+  border: 1px solid #e9edf2;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 10px 30px rgba(20, 36, 58, 0.1);
+}
+
+.service-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff0e2;
+  color: #f58220;
+  border-radius: 12px;
+  font-size: 26px;
+}
+
+.service-card h3 {
+  margin: 20px 0 12px;
+  color: #14243a;
+  font-size: 20px;
+}
+
+.service-card p {
+  min-height: 70px;
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.service-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: #f58220;
+  font-weight: 700;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.service-card a:hover {
+  color: #df6d10;
+  gap: 12px;
+}
+
+/* =========================
+   BOOKING BANNER
+========================= */
+
+.home-booking {
+  width: 90%;
+  max-width: 1300px;
+  margin: 0 auto 70px;
+  padding: 35px 40px;
+  background: #14243a;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.home-booking span {
+  color: #ff922e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.home-booking h2 {
+  margin: 10px 0;
+  color: white;
+  font-size: 25px;
+}
+
+.home-booking p {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.home-booking a {
+  flex-shrink: 0;
+  padding: 14px 22px;
+  background: #f58220;
+  border-radius: 6px;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.home-booking a:hover {
+  background: #df6d10;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   RESPONSIVE - TABLET
+========================= */
+
+@media (max-width: 900px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content h1 {
+    font-size: 38px;
+  }
+
+  .hero-image {
+    height: 320px;
+  }
+
+  .service-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================
+   RESPONSIVE - MOBILE
+========================= */
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 45px 0;
+  }
+
+  .hero-content h1 {
+    font-size: 30px;
+  }
+
+  .hero-image {
+    height: 230px;
+  }
+
+  .home-section-heading h2 {
+    font-size: 25px;
+  }
+
+  .service-list {
+    grid-template-columns: 1fr;
+  }
+
+  .home-booking {
+    padding: 25px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .home-booking h2 {
+    font-size: 21px;
+  }
+
+  .home-booking a {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* =========================
+   RESPONSIVE - AUTH BUTTONS
+========================= */
+
+@media (max-width: 550px) {
+  .home-auth-buttons {
+    gap: 8px;
+  }
+
+  .home-login-btn,
+  .home-register-btn {
+    padding: 10px 15px;
+    font-size: 13px;
+  }
+}
