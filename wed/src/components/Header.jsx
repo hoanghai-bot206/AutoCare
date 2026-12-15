@@ -3,11 +3,15 @@ import React from "react";
 import {
   FaPhoneAlt,
   FaClock,
-  FaMapMarkerAlt
+  FaMapMarkerAlt,
+  FaDownload
 } from "react-icons/fa";
 
 import "./Header.css";
 import logo from "../assets/images/icons/logo.png";
+
+const APK_DOWNLOAD_URL =
+  "https://expo.dev/accounts/hoanghai0501/projects/autocare/builds/13f2b1b5-19c0-4440-9de9-0eda43ffbc18";
 
 function Header() {
   return (
@@ -48,8 +52,22 @@ function Header() {
             </div>
           </div>
 
-        </div>
+          {/* Tải ứng dụng APK */}
+          <a
+            href={APK_DOWNLOAD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="header-download-app"
+          >
+            <FaDownload className="download-icon" />
 
+            <div>
+              <span>Tải ứng dụng</span>
+              <strong>Auto Care APK</strong>
+            </div>
+          </a>
+
+        </div>
       </div>
     </header>
   );
