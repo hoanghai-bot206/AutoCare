@@ -384,24 +384,30 @@ exports.updateUser = async (req, res) => {
   }
 };
 
-// 7. ADMIN XÓA TÀI KHOẢN
+
+// 7. ADMIN XÓA TÀI KHOẢN KHÁCH HÀNG VÀ TOÀN BỘ DỮ LIỆU LIÊN QUAN
 exports.deleteUser = async (req, res) => {
+  const session = await mongoose.startSession();
+
   try {
     const { id } = req.params;
 
+    // Kiểm tra ID
     if (!mongoose.isValidObjectId(id)) {
       return res.status(400).json({
         message: "ID người dùng không hợp lệ"
       });
     }
 
+    // Không cho phép tự xóa tài khoản đang đăng nhập
     if (id === String(req.user._id)) {
       return res.status(400).json({
         message: "Không thể tự xóa tài khoản đang đăng nhập"
       });
     }
 
-    const user = await User.findByIdAndDelete(id);
+    // Chỉ cho phép xóa tài khoản Customer
+    const user = await User.findById(id).session(session);
 
     if (!user) {
       return res.status(404).json({
@@ -409,16 +415,116 @@ exports.deleteUser = async (req, res) => {
       });
     }
 
-    return res.status(200).json({
-      message: "Xóa tài khoản thành công"
+    if (user.role !== "customer") {
+      return res.status(403).json({
+        message: "Chỉ được phép xóa tài khoản khách hàng"
+      });
+    }
+
+    const customerId = user._id;
+
+    let deletedCounts = {
+      vehicles: 0,
+      bookings: 0,
+      payments: 0,
+      reviews: 0,
+      notifications: 0,
+      users: 0
+    };
+
+    // Sử dụng Transaction để đảm bảo xóa đồng bộ
+    await session.withTransaction(async () => {
+
+      // 1. Lấy toàn bộ lịch đặt của khách hàng
+      const bookings = await Booking.find({
+        user: customerId
+      })
+        .select("_id")
+        .session(session);
+
+      const bookingIds = bookings.map(
+        (booking) => booking._id
+      );
+
+      // 2. Xóa thanh toán liên quan
+      const paymentResult = await Payment.deleteMany({
+        $or: [
+          { user: customerId },
+          { booking: { $in: bookingIds } }
+        ]
+      }).session(session);
+
+      deletedCounts.payments = paymentResult.deletedCount;
+
+      // 3. Xóa đánh giá của khách hàng
+      // Bao gồm đánh giá liên quan đến các lịch đặt của khách hàng
+      const reviewResult = await Review.deleteMany({
+        $or: [
+          { user: customerId },
+          { booking: { $in: bookingIds } }
+        ]
+      }).session(session);
+
+      deletedCounts.reviews = reviewResult.deletedCount;
+
+      // 4. Xóa thông báo gửi đến khách hàng
+      // Không xóa thông báo gửi cho Admin
+      const notificationResult = await Notification.deleteMany({
+        recipient: customerId
+      }).session(session);
+
+      deletedCounts.notifications =
+        notificationResult.deletedCount;
+
+      // 5. Xóa lịch đặt của khách hàng
+      const bookingResult = await Booking.deleteMany({
+        user: customerId
+      }).session(session);
+
+      deletedCounts.bookings = bookingResult.deletedCount;
+
+      // 6. Xóa toàn bộ xe của khách hàng
+      const vehicleResult = await Vehicle.deleteMany({
+        user: customerId
+      }).session(session);
+
+      deletedCounts.vehicles = vehicleResult.deletedCount;
+
+      // 7. Cuối cùng xóa tài khoản khách hàng
+      const userResult = await User.deleteOne({
+        _id: customerId,
+        role: "customer"
+      }).session(session);
+
+      deletedCounts.users = userResult.deletedCount;
+
+      if (deletedCounts.users !== 1) {
+        throw new Error(
+          "Không thể xóa tài khoản khách hàng"
+        );
+      }
     });
+
+    return res.status(200).json({
+      success: true,
+      message: "Đã xóa tài khoản khách hàng và toàn bộ dữ liệu liên quan thành công",
+      deletedData: deletedCounts
+    });
+
   } catch (error) {
+    console.error("DELETE CUSTOMER CASCADE ERROR:", error);
+
     return res.status(500).json({
-      message: "Lỗi xóa tài khoản",
+      success: false,
+      message: "Lỗi xóa tài khoản và dữ liệu liên quan",
       error: error.message
     });
+
+  } finally {
+    await session.endSession();
   }
 };
+
 
 // 8. ĐỔI MẬT KHẨU CÁ NHÂN
 exports.changePassword = async (req, res) => {
